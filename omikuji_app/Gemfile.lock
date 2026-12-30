@@ -1,3 +1,10 @@
+GIT
+  remote: https://github.com/r-carroll/wakachi.git
+  revision: 97f0e08424fb37d66e71c385196c33e7cfe399fd
+  ref: 97f0e08
+  specs:
+    wakachi (0.0.1)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -177,8 +184,6 @@ GEM
       drb (~> 2.0)
       prism (~> 1.5)
     msgpack (1.8.0)
-    natto (1.2.0)
-      ffi (>= 1.9.0)
     net-imap (0.6.4)
       date
       net-protocol
@@ -451,7 +456,6 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
-  natto (~> 1.2)
   onnxruntime (~> 0.11.2)
   pg (~> 1.1)
   propshaft
@@ -470,6 +474,7 @@ DEPENDENCIES
   tokenizers (~> 0.6.4)
   turbo-rails
   tzinfo-data
+  wakachi!
   web-console
 
 BUNDLED WITH

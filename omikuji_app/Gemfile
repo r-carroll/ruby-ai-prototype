@@ -72,6 +72,7 @@ gem "tokenizers", "~> 0.6.4"
 
 gem "rspec-rails", "~> 8.0", groups: [:development, :test]
 
-gem "natto", "~> 1.2"
+# MeCab-compatible tokenizer in pure Ruby. Its dictionary is built by bin/build-dictionary.
+gem "wakachi", git: "https://github.com/r-carroll/wakachi.git", ref: "97f0e08"
 
 gem "sqlite3", "~> 2.9"

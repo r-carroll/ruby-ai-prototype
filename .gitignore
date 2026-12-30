@@ -15,3 +15,4 @@ omikuji_app/config/master.key
 omikuji_app/log/*
 omikuji_app/tmp/*
 omikuji_app/public/assets
+omikuji_app/vendor/dictionaries/
