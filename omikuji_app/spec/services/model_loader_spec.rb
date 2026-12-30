@@ -7,6 +7,10 @@ RSpec.describe ModelLoader do
     expect(loader.segment("今日はとても嬉しいです！")).to eq("今日 は とても 嬉しい です ！ EOS")
   end
 
+  it "keeps the current era name as one word" do
+    expect(loader.segment("令和元年に始まりました。")).to eq("令和 元年 に 始まり まし た 。 EOS")
+  end
+
   it "gives the same words when threads segment at once" do
     texts = [ "今日はとても嬉しいです！", "料理は不味いし、対応も遅かったです。", "すもももももももものうち" ]
     expected = texts.map { |t| loader.segment(t) }

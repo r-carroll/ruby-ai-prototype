@@ -10,6 +10,14 @@ trap 'rm -rf "$work"' EXIT
 
 "$(bundle show wakachi)/script/fetch_ipadic.sh" "$work"
 source="$work/mecab-ipadic-2.7.0-20070801"
+
+# IPADIC dates from 2007. Add the current era name with the entry Debian's
+# mecab-ipadic package uses. The CSV files are EUC-JP.
+SOURCE="$source" ruby -e '
+  row = "令和,1288,1288,5904,名詞,固有名詞,一般,*,*,*,令和,レイワ,レイワ\n"
+  File.binwrite(File.join(ENV.fetch("SOURCE"), "Noun.proper.csv"), row.encode("EUC-JP", "UTF-8"), mode: "ab")
+'
+
 mkdir -p "$out"
 bundle exec wakachi dict-compile "$source" "$work/ipadic.wakachi"
 cp "$source/COPYING" "$out/IPADIC-COPYING"
