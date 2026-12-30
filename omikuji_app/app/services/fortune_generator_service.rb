@@ -33,7 +33,7 @@ class FortuneGeneratorService
     # Generate a unique sentence using our custom service
     generated = @markov_service.generate_sentence
     
-    # Clean up MeCab spaces
+    # Clean up the spaces between words
     clean_fortune = generated.gsub(" ", "")
     
     # Ensure it ends with a period if it doesn't have one

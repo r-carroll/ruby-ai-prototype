@@ -31,8 +31,8 @@ class SentimentAnalysisService
       }
     end
 
-    # BERT Japanese models expect text to be pre-segmented by MeCab
-    segmented_text = @loader.mecab.parse(@text).split("\n").map { |line| line.split("\t").first }.join(" ")
+    # BERT Japanese models expect text to be pre-segmented into words
+    segmented_text = @loader.segment(@text)
 
     # Configure padding/truncation to match training (128 tokens)
     @tokenizer.enable_padding(length: 128)

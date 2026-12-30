@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Downloads IPADIC (SHA-256 checked) and compiles it for Wakachi into
+# vendor/dictionaries/, which is not committed. Run once after `bundle install`.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+out=vendor/dictionaries
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+"$(bundle show wakachi)/script/fetch_ipadic.sh" "$work"
+source="$work/mecab-ipadic-2.7.0-20070801"
+mkdir -p "$out"
+bundle exec wakachi dict-compile "$source" "$work/ipadic.wakachi"
+cp "$source/COPYING" "$out/IPADIC-COPYING"
+mv "$work/ipadic.wakachi" "$out/ipadic.wakachi"
+echo "Built $out/ipadic.wakachi"

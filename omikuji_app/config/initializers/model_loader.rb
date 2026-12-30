@@ -2,16 +2,20 @@
 
 require 'onnxruntime'
 require 'tokenizers'
-require 'natto'
+require 'wakachi'
 
 class ModelLoader
   include Singleton
 
-  attr_reader :mecab, :markov_service
+  attr_reader :markov_service
 
   def initialize
     @models_path = Rails.root.join('vendor', 'models')
-    @mecab = Natto::MeCab.new
+    dictionary_path = Rails.root.join('vendor', 'dictionaries', 'ipadic.wakachi')
+    raise "Missing #{dictionary_path}. Run bin/build-dictionary." unless File.exist?(dictionary_path)
+
+    @tagger = Wakachi::Tagger.new(Wakachi::Dictionary.load(dictionary_path.to_s))
+    @tagger_lock = Mutex.new
     @bert_initialized = false
     @init_lock = Mutex.new
 
@@ -19,11 +23,16 @@ class ModelLoader
     corpus_path = @models_path.join('fortunes_corpus.txt')
     if File.exist?(corpus_path)
       corpus_text = File.read(corpus_path)
-      segmented_corpus = corpus_text.split("\n").map do |line|
-        @mecab.parse(line).split("\n").map { |l| l.split("\t").first }.join(" ")
-      end.join("\n")
+      segmented_corpus = corpus_text.split("\n").map { |line| segment(line) }.join("\n")
       @markov_service = MarkovService.new(segmented_corpus)
     end
+  end
+
+  # The words of `text` separated by spaces, followed by MeCab's "EOS" marker.
+  # A Tagger reuses its buffers between calls, so threads take turns.
+  def segment(text)
+    @tagger_lock.synchronize { @tagger.parse(text) }
+      .split("\n").map { |line| line.split("\t").first }.join(" ")
   end
 
   def bert_session

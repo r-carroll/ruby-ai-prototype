@@ -49,3 +49,6 @@
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*
+
+# The image builds its own dictionary (bin/build-dictionary).
+/vendor/dictionaries/
